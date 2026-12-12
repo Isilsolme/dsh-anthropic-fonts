@@ -15,17 +15,19 @@
 
 ## 字体
 
-> **重要：插件不内置字体**。npm 包不随包分发字体文件；安装插件后还需手动安装字体（见下表），然后刷新 / 重启 web 才会生效。
+> **重要：字体不在 npm 包里**。npm 包只含代码；字体文件放在仓库 [`fonts/`](fonts/) 目录，自行下载安装后刷新 / 重启 web 才会生效。
 
 插件按族名引用下面这些字体（建议安装，英文 / 代码效果最佳）。它们都来自 claude.ai 自己的 `@font-face` 资源，**不含任何中文字形**，因此中文一定走后面的系统回退：
 
-| 字体（族名） | 用途 | 说明 |
+| 字体（族名） | 用途 | 仓库文件 |
 |---|---|---|
-| `Anthropic Interface Beta 26-303` | 界面 | 可变 `wght 300–700` + `GRAD` + `opsz`，取代旧的静态 `Anthropic Sans Web Text` |
-| `Anthropic Sans Variable Text` | 界面备用 | 可变 `wght 300–800`，带真斜体 |
-| `Anthropic Serif Variable Text` | 模型对话 | 可变 `wght 300–700` + `opsz 16–48`，带真斜体 |
-| `Anthropic Mono Web` | 代码 | 可变 `wght 300–800`，带真斜体 |
-| `Anthropic Sans Web Text` / `Anthropic Serif Web Text` / `Anthropic Mono Variable` | 兼容回退 | 老版本静态面，仍可用，只是没有真实中间字重与斜体 |
+| `Anthropic Interface Beta 26-303` | 界面 | [`AnthropicInterfaceBeta26-303-Regular.ttf`](fonts/AnthropicInterfaceBeta26-303-Regular.ttf) |
+| `Anthropic Sans Variable Text` | 界面备用（含真斜体） | [`…-Regular.ttf`](fonts/AnthropicSansVariableText-Regular.ttf) / [`…-Italic.ttf`](fonts/AnthropicSansVariableText-Italic.ttf) |
+| `Anthropic Serif Variable Text` | 模型对话（衬线，含真斜体） | [`…-Regular.ttf`](fonts/AnthropicSerifVariableText-Regular.ttf) / [`…-Italic.ttf`](fonts/AnthropicSerifVariableText-Italic.ttf) |
+| `Anthropic Mono Web` | 代码（含真斜体） | [`…-Regular.ttf`](fonts/AnthropicMonoWeb-Regular.ttf) / [`…-Italic.ttf`](fonts/AnthropicMonoWeb-Italic.ttf) |
+| `Anthropic Sans Web Text` / `Anthropic Serif Web Text` / `Anthropic Mono Variable` | 兼容回退 | [`fonts/`](fonts/) 里的旧静态面 |
+
+文件说明、可变轴与安装注意事项见 [`fonts/README.md`](fonts/README.md)。**这些字体不属于 MIT 许可**，版权归 Anthropic 所有，仅供个人使用。
 
 安装：Windows 双击每个 `.ttf` → 点「安装」；macOS 用「字体册」导入。安装后**刷新 / 重启 web** 生效。
 
