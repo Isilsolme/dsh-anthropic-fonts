@@ -1,6 +1,6 @@
 {
   "name": "dsh-anthropic-fonts",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Switch the DSH web interface to Anthropic Sans Web Text and model conversation to Anthropic Serif Web Text.",
   "license": "MIT",
   "repository": {

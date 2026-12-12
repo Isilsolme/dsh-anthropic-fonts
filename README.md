@@ -4,25 +4,34 @@
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web 界面换上 Anthropic 字体：
 
-- **界面**（侧栏、标题、按钮、设置）：`Anthropic Sans Web Text`
-- **模型对话**（Markdown 正文 / 标题 / 表格）：`Anthropic Serif Web Text`
-- **代码 / 代码块**：`Anthropic Mono Variable`
+- **界面**（侧栏、标题、按钮、设置）：`Anthropic Interface Beta 26-303` → `Anthropic Sans Variable Text`
+- **模型对话**（Markdown 正文 / 标题 / 表格）：`Anthropic Serif Variable Text`
+- **代码 / 代码块**：`Anthropic Mono Web`
 
-中文回退到思源字体（`Noto Sans SC` / `Source Han Sans SC` / `Noto Serif SC`），未安装时回退到系统字体（苹方 / 微软雅黑 / 宋体）。
+三者都是 300–800 的可变字体（`Serif` 另带 `opsz 16–48`，`Interface` 带 `opsz 12–16` 与 `GRAD`），所以标题字重用的是 claude.ai 的实测刻度 520，而不是浏览器合成的伪粗体。
+
+中文回退到 `Noto Sans SC` / `Noto Serif SC`（都是可变字体，能真实落在 520 / 580），再退到系统字体（苹方 / 微软雅黑 / 宋体）。
+**刻意不引用 `Source Han Serif SC`**：很多机器上这个家族只装了 Heavy 一面，会把中文正文顶成粗宋。
 
 ## 字体
 
 > **重要：插件不内置字体**。npm 包不随包分发字体文件；安装插件后还需手动安装字体（见下表），然后刷新 / 重启 web 才会生效。
 
-插件引用的三个 Anthropic 拉丁字体（建议安装，英文 / 代码效果最佳）：
+插件按族名引用下面这些字体（建议安装，英文 / 代码效果最佳）。它们都来自 claude.ai 自己的 `@font-face` 资源，**不含任何中文字形**，因此中文一定走后面的系统回退：
 
-| 字体 | 用途 | 获取方式 |
+| 字体（族名） | 用途 | 说明 |
 |---|---|---|
-| Anthropic Sans Web Text | 界面 | 仓库 [`fonts/`](fonts/) 下载，或从 Claude 应用提取 |
-| Anthropic Serif Web Text | 模型对话 | 仓库 [`fonts/`](fonts/) 下载，或从 Claude 应用提取 |
-| Anthropic Mono Variable | 代码 | 仓库 [`fonts/`](fonts/) 下载，或从 Claude 应用提取 |
+| `Anthropic Interface Beta 26-303` | 界面 | 可变 `wght 300–700` + `GRAD` + `opsz`，取代旧的静态 `Anthropic Sans Web Text` |
+| `Anthropic Sans Variable Text` | 界面备用 | 可变 `wght 300–800`，带真斜体 |
+| `Anthropic Serif Variable Text` | 模型对话 | 可变 `wght 300–700` + `opsz 16–48`，带真斜体 |
+| `Anthropic Mono Web` | 代码 | 可变 `wght 300–800`，带真斜体 |
+| `Anthropic Sans Web Text` / `Anthropic Serif Web Text` / `Anthropic Mono Variable` | 兼容回退 | 老版本静态面，仍可用，只是没有真实中间字重与斜体 |
 
 安装：Windows 双击每个 `.ttf` → 点「安装」；macOS 用「字体册」导入。安装后**刷新 / 重启 web** 生效。
+
+中文只需要 `Noto Sans SC`（无衬线）与 `Noto Serif SC`（衬线）两枚可变字体；不必为插件装 `Noto Serif CJK SC` / `Source Han Serif SC`——它们是同一套思源宋体，只是族名不同，而且插件总是优先用带真实字重轴的可变版。
+
+（顺带一提：claude.ai 页面自身的中文会去找 `Source Han Serif SC`，如果该家族只装了 Heavy 一面，那边就会显示成粗宋——那是页面自身的问题，本插件不参与。）
 
 > 字体版权归 Anthropic 所有，仅供个人使用，不适用 MIT 许可（详见 [LICENSE](LICENSE) 字体声明）。
 
