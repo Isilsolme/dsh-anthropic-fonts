@@ -67,7 +67,7 @@ dsh plugin --profile web add "github:Isilsolme/dsh-anthropic-fonts"
 // ~/.dsh/profiles/web/package.json
 {
   "dependencies": {
-    "dsh-anthropic-fonts": "^0.3.0"
+    "dsh-anthropic-fonts": "^0.4.0"
   },
   "dsh": {
     "profile": {
@@ -123,8 +123,11 @@ DSH 0.2 起，启动 profile 前会先按 `engines.dsh`（没有则看 `@deepsee
 | 0.1.5-rc.1 | ✅ | ✅ | ✅ |
 | 0.1.5-rc.2 | ✅ | ✅ | ✅ |
 | 0.2.1-rc.5 | ✅ | ✅ | ✅ |
+| 0.3.0-rc.1 | ✅ | ✅ | ✅ |
 
 0.2.1-rc.5 额外做了浏览器内验收：在真实页面里读取计算样式，界面 `--dsw-font-family` 为 Anthropic Sans，Markdown 容器 / h1–h4 / p / strong / em / 表格为 Anthropic Serif，行内代码与代码块为 Anthropic Mono，且字号、行高、字重与 DSH 默认值逐项一致（h1 21px/700/30px、正文 14px/24px、表格 13px/22px 等）。
+
+0.3.0-rc.1 已实际运行验证，可行。0.2.3-alpha.3、0.2.3-alpha.4、0.3.0-alpha.1、0.3.0-rc.2 已做代码层兼容核查（对照各版发布说明、字体 token 与注入机制）：均在声明范围内、无需改代码；但尚未跑一次性 Profile 冒烟验证，按上面的标准仍为 `unknown`，待实测后更新。
 
 验证步骤（每个版本各跑一次）：
 
