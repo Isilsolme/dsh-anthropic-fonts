@@ -105,8 +105,8 @@ DSH 0.2 起「设置 → 外观」里有「正文字体 / 代码字体」。插�
 
 | 项目 | 声明位置 | 值 |
 |---|---|---|
-| DSH 范围（DSH 实际校验） | `engines.dsh` | `>=0.1.0-rc.7 <0.3.0` |
-| DSH 范围（文档 / 市场展示） | `dsh.compatibility.dsh` | `>=0.1.0-rc.7 <0.3.0` |
+| DSH 范围（DSH 实际校验） | `engines.dsh` | `>=0.1.0-rc.7 <0.4.0` |
+| DSH 范围（文档 / 市场展示） | `dsh.compatibility.dsh` | `>=0.1.0-rc.7 <0.4.0` |
 | Node.js | `engines.node` | `>=22` |
 | Profile | `dsh.compatibility.profiles`、`dsh.client.platform` | `web` |
 
