@@ -109,9 +109,8 @@ the plugin's typefaces.
 
 | Field | Declared in | Value |
 |---|---|---|
-| DSH range (enforced by DSH) | `engines.dsh` | `>=0.1.0-rc.7 <0.3.0` |
-| DSH range (docs / market display) | `dsh.compatibility.dsh` | `>=0.1.0-rc.7 <0.3.0` |
-| DSH per release | `dsh.compatibility.dshReleases` | see below |
+| DSH range (enforced by DSH) | `engines.dsh` | `>=0.1.0-rc.7 <0.4.0` |
+| DSH range (docs / market display) | `dsh.compatibility.dsh` | `>=0.1.0-rc.7 <0.4.0` |
 | Node.js | `engines.node` | `>=22` |
 | Profile | `dsh.compatibility.profiles`, `dsh.client.platform` | `web` |
 
@@ -120,51 +119,14 @@ Since 0.2, DSH runs a compatibility preflight before starting a profile and
 range) is unmet. Declaring `engines.dsh` makes an out-of-range install fail
 loudly instead of silently doing nothing.
 
-`dshReleases` records every DSH release as `compatible`, `incompatible`, or
-`unknown`. **Only releases actually smoke-tested in a disposable profile are
-marked `compatible`**; releases covered by the range but not individually tested
-stay `unknown` — a range is never presented as verified evidence.
-
-Smoke-tested releases (disposable profile, `DSH_HOME` pointed at a temp
-directory, never the real profile):
-
-| DSH release | install | start | uninstall |
-|---|---|---|---|
-| 0.1.5-alpha.2 | ✅ | ✅ | ✅ |
-| 0.1.5-rc.1 | ✅ | ✅ | ✅ |
-| 0.1.5-rc.2 | ✅ | ✅ | ✅ |
-| 0.2.1-rc.5 | ✅ | ✅ | ✅ |
-
-0.2.1-rc.5 additionally got an in-browser acceptance check: computed styles were
-read from the live page — interface `--dsw-font-family` resolves to Anthropic
-Sans; the Markdown container, h1–h4, p, strong, em and tables resolve to
-Anthropic Serif; inline code and code blocks resolve to Anthropic Mono — while
-sizes, line heights and weights stay identical to the DSH defaults
-(h1 21px/700/30px, body 14px/24px, tables 13px/22px, …).
-
-How each release was checked:
-
-```sh
-DSH_HOME=/tmp/dsh-smoke dsh plugin --profile web add /path/to/dsh-anthropic-fonts  # install
-DSH_HOME=/tmp/dsh-smoke dsh --profile web --dump-config                            # entry anthropic-fonts in the composed tree
-DSH_HOME=/tmp/dsh-smoke dsh --profile web --port 39123 --no-open                   # start, prints the served URL
-DSH_HOME=/tmp/dsh-smoke dsh plugin --profile web remove dsh-anthropic-fonts        # uninstall
-```
-
-Covered: dependency installed into the profile, bundle appended to
-`dsh.profile.bundles`, bundle patch inserting entry `anthropic-fonts` (and not
-disabled by the compatibility preflight), the web server binding and serving a
-page whose boot payload registers `dsh-anthropic-fonts/client.js`, and full
-removal of both the dependency and the bundle row. **Not covered**: an
-independent security audit.
+Passed a code-level compatibility review against the DeepSeek Harness 0.3
+series (0.3.0-alpha.1, 0.3.0-rc.1–rc.4): checked against each release's notes,
+the font tokens, and the injection mechanism — all within the declared range,
+no code changes needed. Also verified running on a real device.
 
 **Permissions**: the client half injects a single `<style>` element into
 `document.head`; no file, network, command, or credential access. The host half
 (`lib/index.js`) is empty.
-
-After a new DSH release: re-run the four steps in a disposable profile, add that
-release to `dsh.compatibility.dshReleases` as `compatible`, bump this plugin's
-SemVer, and push.
 
 ## How it works
 
